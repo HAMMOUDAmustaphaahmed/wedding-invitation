@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="127mm" height="178mm" viewBox="0 0 1270 1780">
+  <title>Invitation : تيسير و أحمد</title>
+  <style>@import url("https://fonts.googleapis.com/css2?family=Amiri&amp;family=Aref+Ruqaa&amp;family=Cormorant+Garamond:wght@400;500&amp;family=Jost:wght@400;500&amp;display=swap");
+    .script { font-family: 'Aref Ruqaa', serif; }
+    .naskh  { font-family: 'Amiri', serif; }
+    .serif  { font-family: 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums; }
+    .sans   { font-family: 'Jost', Arial, sans-serif; font-weight: 500; }
+    text    { text-anchor: middle; }
+    .ar     { direction: rtl; unicode-bidi: plaintext; }
+  </style>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fde9df"/><stop offset="1" stop-color="#fffaf1"/>
+    </linearGradient>
+    <radialGradient id="blob-petal"><stop offset="0" stop-color="#fbc9d4"/><stop offset="1" stop-color="#fbc9d4" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blob-butter"><stop offset="0" stop-color="#fce9b6"/><stop offset="1" stop-color="#fce9b6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blob-peach"><stop offset="0" stop-color="#fdd3b8"/><stop offset="1" stop-color="#fdd3b8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blob-white"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b98a35"/><stop offset=".5" stop-color="#ecd09a"/><stop offset="1" stop-color="#a87a28"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#fdf0df"/>
+    </linearGradient>
+    <linearGradient id="pink-paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1ee"/><stop offset="1" stop-color="#fbcfd8"/>
+    </linearGradient>
+    <radialGradient id="pet-pink" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#e9698a"/><stop offset="1" stop-color="#fbc4d0"/></radialGradient>
+    <radialGradient id="pet-peach" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#f2996f"/><stop offset="1" stop-color="#fddcc6"/></radialGradient>
+    <radialGradient id="pet-wine" cx=".5" cy=".9" r=".9"><stop offset="0" stop-color="#6b1432"/><stop offset="1" stop-color="#c4486a"/></radialGradient>
+    <radialGradient id="wax" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#b9475b"/><stop offset=".5" stop-color="#8a1c30"/><stop offset="1" stop-color="#4a0915"/></radialGradient>
+
+    <path id="petal" d="M0,0 C-26,-28 -30,-70 0,-92 C30,-70 26,-28 0,0 Z"/>
+    <path id="leaf" d="M0,0 C28,-26 78,-30 118,0 C78,30 28,26 0,0 Z"/>
+    <g id="fl-pink"><use href="#petal" fill="url(#pet-pink)" transform="rotate(0)"/><use href="#petal" fill="url(#pet-pink)" transform="rotate(72)"/><use href="#petal" fill="url(#pet-pink)" transform="rotate(144)"/><use href="#petal" fill="url(#pet-pink)" transform="rotate(216)"/><use href="#petal" fill="url(#pet-pink)" transform="rotate(288)"/><circle r="13" fill="url(#gold)"/></g>
+    <g id="fl-peach"><use href="#petal" fill="url(#pet-peach)" transform="rotate(0)"/><use href="#petal" fill="url(#pet-peach)" transform="rotate(72)"/><use href="#petal" fill="url(#pet-peach)" transform="rotate(144)"/><use href="#petal" fill="url(#pet-peach)" transform="rotate(216)"/><use href="#petal" fill="url(#pet-peach)" transform="rotate(288)"/><circle r="13" fill="url(#gold)"/></g>
+    <g id="fl-wine"><use href="#petal" fill="url(#pet-wine)" transform="rotate(0)"/><use href="#petal" fill="url(#pet-wine)" transform="rotate(72)"/><use href="#petal" fill="url(#pet-wine)" transform="rotate(144)"/><use href="#petal" fill="url(#pet-wine)" transform="rotate(216)"/><use href="#petal" fill="url(#pet-wine)" transform="rotate(288)"/><circle r="13" fill="url(#gold)"/></g>
+    <g id="spray">
+      <g fill="#a9b98f"><use href="#leaf" transform="rotate(-150) scale(1.15)"/><use href="#leaf" transform="rotate(-20) scale(1.25)"/><use href="#leaf" transform="rotate(75) scale(.95)"/></g>
+      <g fill="#c9d3b4"><use href="#leaf" transform="rotate(-95) scale(1.05)"/><use href="#leaf" transform="rotate(30) scale(1.1)"/><use href="#leaf" transform="rotate(160) scale(.9)"/></g>
+      <g fill="url(#gold)"><use href="#leaf" transform="rotate(-60) scale(.8,.45)"/><use href="#leaf" transform="rotate(118) scale(.85,.45)"/></g>
+      <use href="#fl-peach" transform="translate(88,-38) scale(.72) rotate(20)"/>
+      <use href="#fl-wine" transform="translate(-74,52) scale(.6) rotate(-15)"/>
+      <use href="#fl-pink" transform="scale(1.05)"/>
+      <g fill="url(#gold)"><circle cx="150" cy="38" r="7"/><circle cx="-128" cy="-52" r="6"/><circle cx="34" cy="128" r="5"/><circle cx="-40" cy="-132" r="5"/></g>
+      <g fill="#f48fa6"><circle cx="128" cy="-104" r="13"/><circle cx="-134" cy="118" r="11"/></g>
+    </g>
+    <g id="ornament" fill="url(#gold)">
+      <rect x="-9" y="-9" width="18" height="18" transform="rotate(45)"/>
+      <rect x="-5" y="-5" width="10" height="10" transform="translate(-40,0) rotate(45)"/>
+      <rect x="-5" y="-5" width="10" height="10" transform="translate(40,0) rotate(45)"/>
+      <rect x="-190" y="-1" width="120" height="2"/><rect x="70" y="-1" width="120" height="2"/>
+    </g>
+    <path id="heart" d="M0,26 C0,26 -30,7 -30,-12 A15,15 0 0 1 0,-18 A15,15 0 0 1 30,-12 C30,7 0,26 0,26 Z"/>
+  </defs>
+
+  <rect width="1270" height="1780" fill="url(#bg)"/>
+  <ellipse cx="90" cy="120" rx="620" ry="560" fill="url(#blob-petal)" opacity=".9"/>
+  <ellipse cx="1230" cy="300" rx="560" ry="520" fill="url(#blob-butter)" opacity=".95"/>
+  <ellipse cx="60" cy="1640" rx="600" ry="520" fill="url(#blob-peach)" opacity=".85"/>
+  <ellipse cx="1210" cy="1700" rx="640" ry="560" fill="url(#blob-petal)" opacity=".85"/>
+  <ellipse cx="635.0" cy="890.0" rx="560" ry="760" fill="url(#blob-white)"/>
+  <rect x="44" y="44" width="1182" height="1692" rx="14" fill="none" stroke="url(#gold)" stroke-width="4"/>
+  <rect x="60" y="60" width="1150" height="1660" rx="8" fill="none" stroke="url(#gold)" stroke-width="1.5"/>  <g fill="url(#gold)">
+<circle cx="337" cy="1630" r="1.9" opacity="0.74"/>
+<circle cx="183" cy="486" r="5.0" opacity="0.47"/>
+<circle cx="790" cy="825" r="3.1" opacity="0.62"/>
+<circle cx="300" cy="1419" r="1.8" opacity="0.48"/>
+<circle cx="112" cy="517" r="2.9" opacity="0.85"/>
+<circle cx="503" cy="272" r="2.4" opacity="0.90"/>
+<circle cx="159" cy="1082" r="2.8" opacity="0.71"/>
+<circle cx="459" cy="1196" r="3.2" opacity="0.71"/>
+<circle cx="1072" cy="1020" r="2.0" opacity="0.39"/>
+<circle cx="1121" cy="872" r="2.2" opacity="0.87"/>
+<circle cx="721" cy="1256" r="4.6" opacity="0.51"/>
+<circle cx="479" cy="1495" r="2.0" opacity="0.77"/>
+<circle cx="196" cy="1194" r="4.0" opacity="0.87"/>
+<circle cx="1009" cy="896" r="2.2" opacity="0.43"/>
+<circle cx="666" cy="906" r="1.7" opacity="0.85"/>
+<circle cx="643" cy="1212" r="2.3" opacity="0.48"/>
+<circle cx="103" cy="639" r="2.4" opacity="0.58"/>
+<circle cx="501" cy="1425" r="4.6" opacity="0.45"/>
+<circle cx="522" cy="356" r="3.8" opacity="0.89"/>
+<circle cx="310" cy="1316" r="2.6" opacity="0.36"/>
+<circle cx="923" cy="637" r="2.1" opacity="0.59"/>
+<circle cx="343" cy="746" r="3.1" opacity="0.58"/>
+<circle cx="731" cy="552" r="1.8" opacity="0.40"/>
+<circle cx="206" cy="924" r="2.8" opacity="0.79"/>
+<circle cx="640" cy="1223" r="4.9" opacity="0.38"/>
+<circle cx="108" cy="315" r="2.9" opacity="0.67"/>
+<circle cx="901" cy="652" r="4.9" opacity="0.35"/>
+<circle cx="1001" cy="426" r="4.6" opacity="0.37"/>
+<circle cx="1142" cy="1305" r="5.0" opacity="0.67"/>
+<circle cx="284" cy="1642" r="3.0" opacity="0.40"/>
+<circle cx="750" cy="886" r="3.2" opacity="0.43"/>
+<circle cx="223" cy="1019" r="3.1" opacity="0.42"/>
+<circle cx="569" cy="1251" r="4.0" opacity="0.61"/>
+<circle cx="519" cy="667" r="2.3" opacity="0.46"/>
+<circle cx="576" cy="263" r="4.0" opacity="0.74"/>
+<circle cx="757" cy="126" r="2.8" opacity="0.59"/></g>
+  <use href="#spray" transform="translate(205,215) scale(.85) rotate(-35)"/>
+  <use href="#spray" transform="translate(1065,1565) scale(.85) rotate(145)"/>
+
+  <text class="naskh ar" x="635.0" y="225" font-size="60" fill="#8f6417" xml:lang="ar">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</text>
+  <use href="#ornament" transform="translate(635.0,290)"/>
+
+  <text class="script ar" x="635.0" y="440" font-size="124" fill="#7a1531" xml:lang="ar">تيسير <tspan fill="#d4506e" font-size="80">و</tspan> أحمد</text>
+  <text class="naskh ar" x="635.0" y="535" font-size="41" fill="#3b1a22" xml:lang="ar">يتشرّفان بدعوتكم لمشاركتهما أجمل أيّام العمر،</text>
+  <text class="naskh ar" x="635.0" y="602" font-size="41" fill="#3b1a22" xml:lang="ar">فبحضوركم تزداد الفرحة بهجةً والمناسبة بهاءً.</text>
+
+  <g><path d="M675,1470 V920.0 A250.0,250.0 0 0 1 1175,920.0 V1470 Z" fill="url(#paper)" stroke="url(#gold)" stroke-width="2.5"/><path d="M687,1458 V920.0 A238.0,238.0 0 0 1 1163,920.0 V1458 Z" fill="none" stroke="url(#gold)" stroke-width="1.5"/>
+    <text class="sans" x="925" y="820" font-size="25" letter-spacing="9" fill="#75595a">PREMIER JOUR</text>
+    <text class="script ar" x="925" y="920" font-size="80" fill="#7a1531" xml:lang="ar">حنّة العروسة</text>
+    <text class="naskh ar" x="925" y="982" font-size="31" fill="#75595a" xml:lang="ar">أمسيةٌ تتزيّن بالحنّاء والبهجة</text>
+    <text class="serif" x="925" y="1060" font-size="40" letter-spacing="3" fill="#3b1a22">Jeudi</text>
+    <text class="serif" x="925" y="1175" font-size="136" font-weight="500" fill="#8f6417">04</text>
+    <text class="serif" x="925" y="1232" font-size="40" letter-spacing="3" fill="#3b1a22">Février 2027</text>
+    <rect x="865" y="1264" width="120" height="2" fill="url(#gold)"/>
+    <text class="serif" x="925" y="1332" font-size="56" font-weight="500" fill="#3b1a22">20:00</text>
+    <text class="serif" x="925" y="1392" font-size="38" font-weight="500" fill="#3b1a22">Salle des fêtes La Perla</text>
+    <text class="sans" x="925" y="1432" font-size="26" letter-spacing="4" font-weight="400" fill="#75595a">KSAR HELLAL</text>
+  </g>
+  <g><path d="M95,1470 V920.0 A250.0,250.0 0 0 1 595,920.0 V1470 Z" fill="url(#pink-paper)" stroke="#e58aa2" stroke-width="2.5"/><path d="M107,1458 V920.0 A238.0,238.0 0 0 1 583,920.0 V1458 Z" fill="none" stroke="#e58aa2" stroke-width="1.5"/>
+    <text class="sans" x="345" y="820" font-size="25" letter-spacing="9" fill="#75595a">DEUXIÈME JOUR</text>
+    <text class="script ar" x="345" y="920" font-size="80" fill="#a31f47" xml:lang="ar">حفل الزفاف</text>
+    <text class="naskh ar" x="345" y="982" font-size="31" fill="#75595a" xml:lang="ar">ليلةٌ يزهو بها الفرح</text>
+    <text class="serif" x="345" y="1060" font-size="40" letter-spacing="3" fill="#3b1a22">Vendredi</text>
+    <text class="serif" x="345" y="1175" font-size="136" font-weight="500" fill="#a31f47">05</text>
+    <text class="serif" x="345" y="1232" font-size="40" letter-spacing="3" fill="#3b1a22">Février 2027</text>
+    <rect x="285" y="1264" width="120" height="2" fill="url(#gold)"/>
+    <text class="serif" x="345" y="1332" font-size="56" font-weight="500" fill="#3b1a22">18:00</text>
+    <text class="serif" x="345" y="1392" font-size="38" font-weight="500" fill="#3b1a22">Salle Mawazine</text>
+    <text class="sans" x="345" y="1432" font-size="26" letter-spacing="4" font-weight="400" fill="#75595a">KSAR HELLAL</text>
+  </g>
+
+  <text class="naskh ar" x="635.0" y="1578" font-size="50" fill="#7a1531" xml:lang="ar">حضوركم شرفٌ لنا وسرورٌ لقلوبنا</text>
+  <use href="#ornament" transform="translate(635.0,1640)"/>
+</svg>
