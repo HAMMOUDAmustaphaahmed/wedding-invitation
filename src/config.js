@@ -1,0 +1,51 @@
+// ─────────────────────────────────────────────────────────────
+//  Everything guests read lives in this file.
+//  The invitation is in Arabic. The few French parts are marked
+//  "FR": the cover line, the day labels, and each event's date,
+//  time and place.
+// ─────────────────────────────────────────────────────────────
+
+export const invitation = {
+  // FR — language used to print the dates and times
+  dateLocale: 'fr-FR',
+
+  couple: {
+    first: 'لينا',
+    second: 'آدم',
+    and: 'و',
+  },
+
+  cover: {
+    eyebrow: 'Vous êtes invités', // FR
+    hint: 'اضغط على الختم لفتح الدعوة',
+    openLabel: 'افتح الدعوة',
+    letter: 'دعوة',
+  },
+
+  hero: {
+    eyebrow: 'بمباركة العائلتين الكريمتين',
+    message: 'يتشرفان بدعوتكم لحضور حفل زفافهما ومشاركتهما فرحة هذين اليومين السعيدين.',
+    scroll: 'اكتشفوا',
+  },
+
+  events: [
+    {
+      label: 'Premier jour', // FR
+      title: 'عقد القران',
+      date: '2027-08-13T17:00', // YYYY-MM-DDTHH:MM (24h)
+      venue: 'Nom du lieu', // FR
+      address: 'Adresse, Ville', // FR
+    },
+    {
+      label: 'Deuxième jour', // FR
+      title: 'حفل الزفاف',
+      date: '2027-08-14T20:00',
+      venue: 'Nom de la salle', // FR
+      address: 'Adresse, Ville', // FR
+    },
+  ],
+
+  footer: {
+    message: 'حضوركم يسعدنا ويشرّفنا.',
+  },
+}
