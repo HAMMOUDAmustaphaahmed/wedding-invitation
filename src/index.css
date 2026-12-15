@@ -368,7 +368,8 @@ ol {
 
 .hero__eyebrow {
   font-family: var(--font-serif);
-  font-size: clamp(1.15rem, 4.4vw, 1.4rem);
+  font-size: clamp(1.4rem, 5.6vw, 1.9rem);
+  line-height: 1.8;
   color: var(--gold-deep);
 }
 
