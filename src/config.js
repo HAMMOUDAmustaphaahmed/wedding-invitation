@@ -18,19 +18,19 @@ export const invitation = {
   cover: {
     eyebrow: 'Vous êtes invités', // FR
     openLabel: 'افتح الدعوة',
-    letter: 'دعوة',
+    letter: 'دعوة زفاف',
   },
 
   hero: {
-    eyebrow: 'قلبان على وعدٍ واحد',
-    message: 'اختارا أن يكملا العمر معًا، ويسعدهما أن تكونوا أوّل الشاهدين على بداية الحكاية.',
+    eyebrow: 'بقلوبٍ يملؤها الفرح',
+    message: 'يتشرّفان بدعوتكم لمشاركتهما أجمل أيّام العمر، فبحضوركم تزداد الفرحة بهجةً والمناسبة بهاءً.',
   },
 
   events: [
     {
       label: 'Premier jour', // FR
       title: 'عقد القران',
-      line: 'حين يُكتب الوعد',
+      line: 'ميثاقٌ يُكتب بالمودّة والوفاء',
       date: '2027-08-13T17:00', // YYYY-MM-DDTHH:MM (24h)
       venue: 'Nom du lieu', // FR
       address: 'Adresse, Ville', // FR
@@ -38,7 +38,7 @@ export const invitation = {
     {
       label: 'Deuxième jour', // FR
       title: 'حفل الزفاف',
-      line: 'ليلةٌ تكتمل فيها الفرحة',
+      line: 'ليلةٌ يزهو بها الفرح',
       date: '2027-08-14T20:00',
       venue: 'Nom de la salle', // FR
       address: 'Adresse, Ville', // FR
@@ -46,6 +46,6 @@ export const invitation = {
   ],
 
   footer: {
-    message: 'بحضوركم تكتمل فرحتنا',
+    message: 'حضوركم شرفٌ لنا وسرورٌ لقلوبنا',
   },
 }

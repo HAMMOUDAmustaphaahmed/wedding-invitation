@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import { prefersReducedMotion } from '../motion.js'
 
-const PETAL_COLORS = ['#f6c9cf', '#f1b3bd', '#fbe3d6', '#ecd3a4']
+const PETAL_COLORS = ['#f7a8b8', '#f48fa6', '#fbc4a4', '#f6d27a', '#fbd3dc']
 const rand = (a, b) => a + Math.random() * (b - a)
 
 /**
@@ -63,7 +63,7 @@ const Particles = forwardRef(function Particles(_, ref) {
       rot: rand(0, Math.PI * 2),
       vr: rand(-0.9, 0.9),
       color: PETAL_COLORS[(Math.random() * PETAL_COLORS.length) | 0],
-      alpha: rand(0.35, 0.7),
+      alpha: rand(0.5, 0.85),
     })
 
     const makeDust = () => ({

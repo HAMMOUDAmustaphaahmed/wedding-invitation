@@ -165,6 +165,8 @@ export default function Envelope({ onReveal, onDone, onBurst }) {
       .to('.seal', { scale: 0, rotation: 30, opacity: 0, duration: 0.4, ease: 'back.in(2)' })
       .to('.envelope__float', { y: 30, rotation: 0, duration: 0.9 }, '<')
       .to('.envelope__shadow', { scaleX: 1, opacity: 1, duration: 0.9 }, '<')
+      // the names step aside before the flap swings up over them
+      .to('.cover__intro', { y: -30, opacity: 0, duration: 0.5 }, '<')
       .to(
         '.envelope__flap',
         { rotationX: 180, duration: 1, transformPerspective: 900 },
@@ -173,7 +175,6 @@ export default function Envelope({ onReveal, onDone, onBurst }) {
       // once the flap is past vertical it must sit behind the letter
       .set('.envelope__flap', { zIndex: 1 }, '-=0.5')
       .to('.envelope__letter', { yPercent: -64, duration: 1, ease: 'power3.out' }, '-=0.15')
-      .to('.cover__intro', { y: -30, opacity: 0, duration: 0.6 }, '<')
       .add(onReveal, '+=0.1')
       .to('.envelope', { scale: 1.5, y: '34vh', opacity: 0, duration: 0.9, ease: 'power2.in' }, '<')
       .to(root.current, { opacity: 0, duration: 0.7, ease: 'power1.out' }, '-=0.5')

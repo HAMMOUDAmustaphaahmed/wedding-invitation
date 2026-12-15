@@ -10,8 +10,8 @@ import EventCard from './components/EventCard.jsx'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
-// browser chrome colour: night while the envelope is sealed, blush once open
-const THEME = { sealed: '#2a0b18', open: '#f1cfc2' }
+// browser chrome colour, matched to the top of each screen
+const THEME = { sealed: '#fbdccd', open: '#fdd9c4' }
 
 export default function App() {
   const { couple, hero, events, footer } = invitation

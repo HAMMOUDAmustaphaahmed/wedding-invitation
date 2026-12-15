@@ -1,12 +1,16 @@
 :root {
-  /* two fields — a deep wine night and a warm blush — bound by gold leaf */
-  --night: #2a0b18;
-  --wine-deep: #43102a;
-  --wine: #6b1432;
-  --rose: #b84a62;
-  --blush: #f9e6dc;
-  --blush-deep: #f1cfc2;
-  --ivory: #fdf8f0;
+  /* bright and warm: ivory paper, peach, petal pink and butter gold,
+     with burgundy kept for the writing and one closing band */
+  --night: #4a0f24;
+  --wine-deep: #7a1f3a;
+  --wine: #7a1531;
+  --rose: #d4506e;
+  --peach: #fdd9c4;
+  --petal: #fbc9d4;
+  --butter: #fce9b6;
+  --blush: #fdeee6;
+  --blush-deep: #fbdccd;
+  --ivory: #fffaf1;
   --paper: #fffdf8;
   --gold: #c9a15a;
   --gold-soft: #ecd09a;
@@ -96,7 +100,7 @@ ol {
   pointer-events: none;
 }
 
-/* ───────── Cover (night field) ───────── */
+/* ───────── Cover ───────── */
 
 .cover {
   position: fixed;
@@ -111,10 +115,12 @@ ol {
     max(var(--gutter), env(safe-area-inset-bottom)) var(--gutter-start);
   overflow: hidden;
   background:
-    radial-gradient(42% 30% at 50% 60%, rgba(236, 208, 154, 0.22), transparent 70%),
-    radial-gradient(75% 55% at 50% 58%, rgba(184, 74, 98, 0.32), transparent 72%),
-    radial-gradient(120% 90% at 50% 0%, var(--wine-deep), transparent 70%),
-    var(--night);
+    radial-gradient(38% 28% at 50% 60%, rgba(255, 255, 255, 0.85), transparent 72%),
+    radial-gradient(60% 50% at 8% 8%, var(--petal), transparent 70%),
+    radial-gradient(55% 45% at 96% 18%, var(--butter), transparent 70%),
+    radial-gradient(70% 55% at 88% 96%, var(--petal), transparent 72%),
+    radial-gradient(60% 50% at 6% 92%, var(--peach), transparent 70%),
+    linear-gradient(180deg, var(--blush-deep), var(--ivory));
 }
 
 /* a fine gold frame, like the border of a printed card */
@@ -123,7 +129,7 @@ ol {
   position: absolute;
   inset: max(clamp(8px, 2.5vw, 22px), env(safe-area-inset-top)) max(clamp(8px, 2.5vw, 22px), env(safe-area-inset-right))
     max(clamp(8px, 2.5vw, 22px), env(safe-area-inset-bottom)) max(clamp(8px, 2.5vw, 22px), env(safe-area-inset-left));
-  border: 1px solid rgba(201, 161, 90, 0.35);
+  border: 1px solid rgba(201, 161, 90, 0.65);
   border-radius: 6px;
   pointer-events: none;
 }
@@ -133,7 +139,7 @@ ol {
 }
 
 .cover__intro .eyebrow {
-  color: var(--blush-deep);
+  color: var(--wine);
 }
 
 .cover__names {
@@ -141,8 +147,7 @@ ol {
   font-family: var(--font-script);
   font-size: clamp(2rem, min(11vw, 10vh), 4.5rem);
   line-height: 1.1;
-  color: var(--gold-soft);
-  text-shadow: 0 2px 24px rgba(236, 208, 154, 0.25);
+  color: var(--wine);
 }
 
 .cover__names span {
@@ -178,7 +183,7 @@ ol {
   bottom: -11%;
   height: 22%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(8, 1, 4, 0.75), rgba(8, 1, 4, 0.3) 60%, transparent);
+  background: radial-gradient(closest-side, rgba(122, 31, 58, 0.4), rgba(122, 31, 58, 0.14) 60%, transparent);
   filter: blur(10px);
 }
 
@@ -317,7 +322,7 @@ ol {
   }
 }
 
-/* ───────── Hero (blush field) ───────── */
+/* ───────── Hero ───────── */
 
 .hero {
   position: relative;
@@ -330,8 +335,10 @@ ol {
   text-align: center;
   overflow: hidden;
   background:
-    radial-gradient(46% 34% at 50% 44%, rgba(236, 208, 154, 0.45), transparent 72%),
-    linear-gradient(180deg, var(--blush-deep) 0%, var(--blush) 38%, var(--ivory) 100%);
+    radial-gradient(46% 34% at 50% 44%, rgba(255, 255, 255, 0.8), transparent 72%),
+    radial-gradient(55% 40% at 4% 12%, var(--petal), transparent 70%),
+    radial-gradient(55% 40% at 98% 30%, var(--butter), transparent 70%),
+    linear-gradient(180deg, var(--peach) 0%, var(--blush) 45%, var(--ivory) 100%);
 }
 
 .hero__halo {
@@ -442,9 +449,9 @@ ol {
   }
 }
 
-/* each card is one of the two fields: paper on the first day, wine on the second */
+/* two bright papers: ivory with gold for the first day, petal pink for the second */
 .event {
-  --card-bg: linear-gradient(160deg, var(--paper), #fbefe4);
+  --card-bg: radial-gradient(110% 60% at 50% 0%, #fff6dc, transparent 72%), linear-gradient(160deg, var(--paper), #fdf0df);
   --card-frame: rgba(201, 161, 90, 0.55);
   --card-edge: var(--line);
   --card-ink: var(--ink);
@@ -453,21 +460,20 @@ ol {
   --card-muted: var(--muted);
   --card-ghost: rgba(201, 161, 90, 0.12);
   --card-glare: rgba(236, 208, 154, 0.28);
-  --card-shadow: rgba(67, 16, 42, 0.3);
+  --card-shadow: rgba(201, 161, 90, 0.5);
   will-change: transform;
 }
 
 .event[data-tone='deep'] {
-  --card-bg: radial-gradient(120% 70% at 50% 0%, #8a1f42, transparent 70%), linear-gradient(165deg, var(--wine), var(--night));
-  --card-frame: rgba(236, 208, 154, 0.5);
-  --card-edge: #7d2a44;
-  --card-ink: #fbeee6;
-  --card-title: var(--gold-soft);
-  --card-accent: var(--gold-soft);
-  --card-muted: #e7c4bd;
-  --card-ghost: rgba(236, 208, 154, 0.09);
-  --card-glare: rgba(236, 208, 154, 0.16);
-  --card-shadow: rgba(42, 11, 24, 0.55);
+  --card-bg: radial-gradient(110% 60% at 50% 0%, #fff3ee, transparent 72%), linear-gradient(165deg, #fde0e2, var(--petal));
+  --card-frame: rgba(212, 80, 110, 0.45);
+  --card-edge: #f3b3c1;
+  --card-title: #a31f47;
+  --card-accent: #a31f47;
+  --card-muted: #7a4a55;
+  --card-ghost: rgba(212, 80, 110, 0.1);
+  --card-glare: rgba(255, 255, 255, 0.5);
+  --card-shadow: rgba(212, 80, 110, 0.4);
 }
 
 .event__card {
@@ -607,7 +613,7 @@ ol {
   color: var(--card-muted);
 }
 
-/* ───────── Footer (night field) ───────── */
+/* ───────── Footer (the one burgundy band) ───────── */
 
 .footer {
   display: flex;
@@ -619,8 +625,8 @@ ol {
   text-align: center;
   color: var(--blush);
   background:
-    radial-gradient(60% 80% at 50% 100%, rgba(184, 74, 98, 0.35), transparent 70%),
-    linear-gradient(180deg, var(--wine-deep), var(--night));
+    radial-gradient(70% 90% at 50% 110%, rgba(212, 80, 110, 0.4), transparent 70%),
+    linear-gradient(160deg, var(--wine-deep), var(--night));
 }
 
 .footer__ornament {
