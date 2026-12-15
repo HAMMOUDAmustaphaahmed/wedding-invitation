@@ -133,13 +133,6 @@ export default function Envelope({ onReveal, onDone, onBurst }) {
         delay: 0.25,
         ease: 'power3.out',
       })
-      gsap.to('.cover__hint', {
-        opacity: 0.45,
-        duration: 1.2,
-        ease: 'sine.inOut',
-        yoyo: true,
-        repeat: -1,
-      })
       floatTween.current = gsap
         .timeline({ repeat: -1, yoyo: true, defaults: { duration: 2.6, ease: 'sine.inOut' } })
         .to('.envelope__float', { y: -10, rotation: 0.6 }, 0)
@@ -170,7 +163,6 @@ export default function Envelope({ onReveal, onDone, onBurst }) {
       .to('.seal', { scale: 1.18, duration: 0.16, ease: 'power2.out' })
       .add(() => onBurst(rect.left + rect.width / 2, rect.top + rect.height / 2))
       .to('.seal', { scale: 0, rotation: 30, opacity: 0, duration: 0.4, ease: 'back.in(2)' })
-      .to('.cover__hint', { opacity: 0, duration: 0.3, overwrite: true }, '<')
       .to('.envelope__float', { y: 30, rotation: 0, duration: 0.9 }, '<')
       .to('.envelope__shadow', { scaleX: 1, opacity: 1, duration: 0.9 }, '<')
       .to(
@@ -297,7 +289,6 @@ export default function Envelope({ onReveal, onDone, onBurst }) {
         </div>
       </div>
 
-      <p className="cover__hint">{cover.hint}</p>
     </div>
   )
 }

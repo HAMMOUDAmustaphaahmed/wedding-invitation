@@ -17,7 +17,6 @@ export const invitation = {
 
   cover: {
     eyebrow: 'Vous êtes invités', // FR
-    hint: 'اضغط على الختم لفتح الدعوة',
     openLabel: 'افتح الدعوة',
     letter: 'دعوة',
   },
@@ -25,7 +24,6 @@ export const invitation = {
   hero: {
     eyebrow: 'بمباركة العائلتين الكريمتين',
     message: 'يتشرفان بدعوتكم لحضور حفل زفافهما ومشاركتهما فرحة هذين اليومين السعيدين.',
-    scroll: 'اكتشفوا',
   },
 
   events: [

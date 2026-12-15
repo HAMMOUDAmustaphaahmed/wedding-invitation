@@ -130,13 +130,6 @@ ol {
   color: var(--gold-deep);
 }
 
-.cover__hint {
-  font-size: 0.8rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
 .envelope {
   width: min(84vw, 420px);
   cursor: pointer;
@@ -587,7 +580,6 @@ ol {
 }
 
 .eyebrow:lang(ar),
-.cover__hint:lang(ar),
 .hero__scroll:lang(ar) {
   font-size: 1rem;
 }

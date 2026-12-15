@@ -129,10 +129,9 @@ export default function App() {
             <p className="hero__message" data-in>
               {hero.message}
             </p>
-            <a className="hero__scroll" href="#celebrations" data-in>
-              <span>{hero.scroll}</span>
-              <span className="hero__scroll-line" aria-hidden="true" />
-            </a>
+            <span className="hero__scroll" aria-hidden="true" data-in>
+              <span className="hero__scroll-line" />
+            </span>
           </div>
         </section>
 
