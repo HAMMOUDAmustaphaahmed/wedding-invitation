@@ -82,6 +82,18 @@ export default function EventCard({ event, index }) {
             </span>
           </p>
         </div>
+
+        {event.mapEmbed && (
+          <div className="event__map" data-row>
+            <iframe
+              src={event.mapEmbed}
+              title={`Plan : ${event.venue}, ${event.address}`}
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+        )}
       </article>
     </li>
   )
