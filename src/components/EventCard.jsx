@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { invitation } from '../config.js'
 import { useTilt } from '../motion.js'
+import { Sprig } from './Florals.jsx'
 
 const icon = {
   width: 20,
@@ -54,6 +55,7 @@ export default function EventCard({ event, index }) {
         </span>
 
         <header className="event__head" data-row>
+          <Sprig />
           <p className="eyebrow" lang="fr" dir="ltr">
             {event.label}
           </p>

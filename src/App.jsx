@@ -7,11 +7,12 @@ import { prefersReducedMotion } from './motion.js'
 import Particles from './components/Particles.jsx'
 import Envelope from './components/Envelope.jsx'
 import EventCard from './components/EventCard.jsx'
+import Florals from './components/Florals.jsx'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 // browser chrome colour, matched to the top of each screen
-const THEME = { sealed: '#fbdccd', open: '#fdd9c4' }
+const THEME = { sealed: '#f8f0de', open: '#f8f0de' }
 
 export default function App() {
   const { couple, hero, events, footer } = invitation
@@ -43,9 +44,8 @@ export default function App() {
         ease: 'none',
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
       })
-      gsap.to('.hero__halo', {
-        rotation: 120,
-        scale: 1.25,
+      gsap.to('.hero .florals__bottom', {
+        yPercent: 18,
         ease: 'none',
         scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 },
       })
@@ -122,9 +122,9 @@ export default function App() {
 
       <main className="page" ref={page} inert={!opened ? '' : undefined}>
         <section className="hero">
-          <span className="hero__halo" aria-hidden="true" />
+          <Florals />
           <div className="hero__inner">
-            <p className="hero__eyebrow" data-in>
+            <p className="hero__eyebrow" aria-label={hero.eyebrowLabel} data-in>
               {hero.eyebrow}
             </p>
             <h1 className="hero__names">

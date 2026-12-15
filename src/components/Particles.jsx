@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import { prefersReducedMotion } from '../motion.js'
 
-const PETAL_COLORS = ['#f7a8b8', '#f48fa6', '#fbc4a4', '#f6d27a', '#fbd3dc']
+const PETAL_COLORS = ['#ecd6a4', '#e2c588', '#f5e6c0', '#d8b972', '#fff3d2']
 const rand = (a, b) => a + Math.random() * (b - a)
 
 /**

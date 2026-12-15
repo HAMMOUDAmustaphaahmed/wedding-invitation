@@ -1,27 +1,19 @@
 :root {
-  /* bright and warm: ivory paper, peach, petal pink and butter gold,
-     with burgundy kept for the writing and one closing band */
-  --night: #4a0f24;
-  --wine-deep: #7a1f3a;
-  --wine: #7a1531;
-  --rose: #d4506e;
-  --peach: #fdd9c4;
-  --petal: #fbc9d4;
-  --butter: #fce9b6;
-  --blush: #fdeee6;
-  --blush-deep: #fbdccd;
-  --ivory: #fffaf1;
-  --paper: #fffdf8;
-  --gold: #c9a15a;
-  --gold-soft: #ecd09a;
-  --gold-deep: #8f6417;
-  --ink: #3b1a22;
-  --muted: #75595a;
-  --line: #e6c6a8;
+  /* one colour on one paper: gold foil on warm cream */
+  --ivory: #fbf6ea;
+  --paper: #fffdf6;
+  --champagne: #f4ead6;
+  --gold: #b99445;
+  --gold-soft: #e2ca92;
+  --gold-deep: #84631f;
+  --ink: #5a4413;
+  --muted: #7a6230;
+  --line: #dcc697;
+  --foil: linear-gradient(120deg, #8a6a22 0%, #b8924a 28%, #8f6c25 52%, #bd984f 76%, #84631f 100%);
 
   --font-script: 'Aref Ruqaa', cursive;
   --font-serif: 'Cormorant Garamond', 'Amiri', Georgia, serif;
-  --font-sans: 'Jost', 'Tajawal', system-ui, sans-serif;
+  --font-sans: var(--font-serif);
 
   --gutter: clamp(16px, 5vw, 48px);
   --gutter-start: max(var(--gutter), env(safe-area-inset-left));
@@ -73,12 +65,12 @@ ol {
 }
 
 .eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.32em;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--gold-deep);
 }
 
 .rule {
@@ -115,23 +107,25 @@ ol {
     max(var(--gutter), env(safe-area-inset-bottom)) var(--gutter-start);
   overflow: hidden;
   background:
-    radial-gradient(38% 28% at 50% 60%, rgba(255, 255, 255, 0.85), transparent 72%),
-    radial-gradient(60% 50% at 8% 8%, var(--petal), transparent 70%),
-    radial-gradient(55% 45% at 96% 18%, var(--butter), transparent 70%),
-    radial-gradient(70% 55% at 88% 96%, var(--petal), transparent 72%),
-    radial-gradient(60% 50% at 6% 92%, var(--peach), transparent 70%),
-    linear-gradient(180deg, var(--blush-deep), var(--ivory));
+    radial-gradient(60% 45% at 50% 55%, var(--paper), transparent 75%),
+    linear-gradient(180deg, #f8f0de, var(--ivory) 50%, var(--champagne));
 }
 
-/* a fine gold frame, like the border of a printed card */
+/* open frame: a line on top and on each side, the flowers close the corners */
 .cover::before {
   content: '';
   position: absolute;
-  inset: max(clamp(8px, 2.5vw, 22px), env(safe-area-inset-top)) max(clamp(8px, 2.5vw, 22px), env(safe-area-inset-right))
-    max(clamp(8px, 2.5vw, 22px), env(safe-area-inset-bottom)) max(clamp(8px, 2.5vw, 22px), env(safe-area-inset-left));
-  border: 1px solid rgba(201, 161, 90, 0.65);
-  border-radius: 6px;
+  inset: clamp(12px, 3vw, 28px);
+  background:
+    linear-gradient(var(--gold), var(--gold)) top center / 40% 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left center / 1px 40% no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right center / 1px 40% no-repeat;
   pointer-events: none;
+}
+
+.cover > :not(.florals, .envelope__defs) {
+  position: relative;
+  z-index: 1;
 }
 
 .cover__intro {
@@ -139,7 +133,7 @@ ol {
 }
 
 .cover__intro .eyebrow {
-  color: var(--wine);
+  color: var(--gold-deep);
 }
 
 .cover__names {
@@ -147,11 +141,23 @@ ol {
   font-family: var(--font-script);
   font-size: clamp(2rem, min(11vw, 10vh), 4.5rem);
   line-height: 1.1;
-  color: var(--wine);
 }
 
 .cover__names span {
-  color: var(--rose);
+  color: inherit;
+}
+
+/* gold foil lettering */
+.cover__names,
+.envelope__letter-names,
+.hero__names span,
+.event__title,
+.event__day,
+.footer__names {
+  background: var(--foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* The envelope is a size container: everything inside it (seal, letter text)
@@ -183,7 +189,7 @@ ol {
   bottom: -11%;
   height: 22%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(122, 31, 58, 0.4), rgba(122, 31, 58, 0.14) 60%, transparent);
+  background: radial-gradient(closest-side, rgba(110, 82, 24, 0.42), rgba(110, 82, 24, 0.14) 60%, transparent);
   filter: blur(10px);
 }
 
@@ -198,12 +204,12 @@ ol {
   z-index: 1;
   border-radius: 3px;
   background:
-    radial-gradient(circle, rgba(217, 181, 106, 0.7) 1px, transparent 1.6px) 0 0 / 12px 12px,
-    linear-gradient(180deg, #4d111d, #7a2a35);
+    radial-gradient(circle, rgba(255, 246, 220, 0.85) 1px, transparent 1.6px) 0 0 / 12px 12px,
+    linear-gradient(180deg, #9a7527, #c9a55c);
   box-shadow:
-    inset 0 14px 18px -8px rgba(20, 4, 8, 0.65),
-    0 1px 2px rgba(58, 20, 32, 0.35),
-    0 6px 12px -4px rgba(58, 20, 32, 0.3);
+    inset 0 14px 18px -8px rgba(60, 42, 6, 0.6),
+    0 1px 2px rgba(110, 82, 24, 0.35),
+    0 6px 12px -4px rgba(110, 82, 24, 0.3);
 }
 
 .envelope__letter {
@@ -215,7 +221,7 @@ ol {
   background: linear-gradient(175deg, #fffdf8, #f8efdf);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 6px 18px rgba(58, 20, 32, 0.22);
+    0 6px 18px rgba(110, 82, 24, 0.25);
 }
 
 .envelope__letter-inner {
@@ -238,7 +244,7 @@ ol {
   font-family: var(--font-script);
   font-size: clamp(1.1rem, 7.5cqw, 2.4rem);
   line-height: 1.1;
-  color: var(--wine);
+  color: var(--gold-deep);
 }
 
 .envelope__front {
@@ -296,7 +302,7 @@ ol {
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 3px 3px rgba(40, 8, 14, 0.5)) drop-shadow(0 8px 10px rgba(58, 20, 32, 0.25));
+  filter: drop-shadow(0 3px 3px rgba(74, 51, 6, 0.5)) drop-shadow(0 8px 10px rgba(110, 82, 24, 0.25));
 }
 
 .seal:hover {
@@ -330,27 +336,17 @@ ol {
   place-items: center;
   min-height: 82vh;
   min-height: 82svh;
-  padding: max(clamp(48px, 9vh, 88px), env(safe-area-inset-top)) var(--gutter-end) clamp(40px, 7vh, 64px)
+  padding: max(clamp(64px, 12vh, 110px), env(safe-area-inset-top)) var(--gutter-end) clamp(120px, 24vw, 220px)
     var(--gutter-start);
   text-align: center;
   overflow: hidden;
   background:
-    radial-gradient(46% 34% at 50% 44%, rgba(255, 255, 255, 0.8), transparent 72%),
-    radial-gradient(55% 40% at 4% 12%, var(--petal), transparent 70%),
-    radial-gradient(55% 40% at 98% 30%, var(--butter), transparent 70%),
-    linear-gradient(180deg, var(--peach) 0%, var(--blush) 45%, var(--ivory) 100%);
+    radial-gradient(55% 40% at 50% 42%, var(--paper), transparent 75%),
+    linear-gradient(180deg, #f8f0de, var(--ivory) 60%);
 }
 
 .hero__halo {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(120vw, 720px);
-  aspect-ratio: 1;
-  margin: calc(min(120vw, 720px) / -2) 0 0 calc(min(120vw, 720px) / -2);
-  border-radius: 50%;
-  border: 1px dashed rgba(143, 100, 23, 0.4);
-  pointer-events: none;
+  display: none;
 }
 
 .hero__inner {
@@ -366,10 +362,12 @@ ol {
   opacity: 0;
 }
 
+/* the Basmala, drawn by the font's own calligraphic ligature (one very wide glyph) */
 .hero__eyebrow {
-  font-family: var(--font-serif);
-  font-size: clamp(1.4rem, 5.6vw, 1.9rem);
-  line-height: 1.8;
+  font-family: 'Amiri', serif;
+  font-size: min(6.6vw, 46px);
+  line-height: 1.7;
+  white-space: nowrap;
   color: var(--gold-deep);
 }
 
@@ -381,7 +379,6 @@ ol {
   font-weight: 400;
   font-size: clamp(3.6rem, 16vw, 6.5rem);
   line-height: 1;
-  color: var(--wine);
 }
 
 .hero__names span {
@@ -390,8 +387,7 @@ ol {
 }
 
 .hero__amp {
-  font-size: 0.55em;
-  color: var(--rose);
+  font-size: 0.5em;
 }
 
 .hero__message {
@@ -450,31 +446,24 @@ ol {
   }
 }
 
-/* two bright papers: ivory with gold for the first day, petal pink for the second */
+/* two papers of the same family: cream for the first day, champagne for the second */
 .event {
-  --card-bg: radial-gradient(110% 60% at 50% 0%, #fff6dc, transparent 72%), linear-gradient(160deg, var(--paper), #fdf0df);
-  --card-frame: rgba(201, 161, 90, 0.55);
-  --card-edge: var(--line);
+  --card-bg: linear-gradient(170deg, var(--paper), #faf2e0);
+  --card-frame: rgba(185, 148, 69, 0.65);
+  --card-edge: #e3d1a6;
   --card-ink: var(--ink);
-  --card-title: var(--wine);
+  --card-title: var(--gold-deep);
   --card-accent: var(--gold-deep);
   --card-muted: var(--muted);
-  --card-ghost: rgba(201, 161, 90, 0.12);
-  --card-glare: rgba(236, 208, 154, 0.28);
-  --card-shadow: rgba(201, 161, 90, 0.5);
+  --card-ghost: rgba(185, 148, 69, 0.1);
+  --card-glare: rgba(255, 255, 255, 0.7);
+  --card-shadow: rgba(132, 99, 31, 0.38);
   will-change: transform;
 }
 
 .event[data-tone='deep'] {
-  --card-bg: radial-gradient(110% 60% at 50% 0%, #fff3ee, transparent 72%), linear-gradient(165deg, #fde0e2, var(--petal));
-  --card-frame: rgba(212, 80, 110, 0.45);
-  --card-edge: #f3b3c1;
-  --card-title: #a31f47;
-  --card-accent: #a31f47;
-  --card-muted: #7a4a55;
-  --card-ghost: rgba(212, 80, 110, 0.1);
-  --card-glare: rgba(255, 255, 255, 0.5);
-  --card-shadow: rgba(212, 80, 110, 0.4);
+  --card-bg: linear-gradient(170deg, #f9f0da, #f0e2c2);
+  --card-edge: #d9c08a;
 }
 
 .event__card {
@@ -631,9 +620,10 @@ ol {
   border-radius: 11px;
 }
 
-/* ───────── Footer (the one burgundy band) ───────── */
+/* ───────── Footer ───────── */
 
 .footer {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -641,10 +631,8 @@ ol {
   padding: clamp(64px, 11vw, 112px) var(--gutter-end) max(clamp(64px, 11vw, 112px), env(safe-area-inset-bottom))
     var(--gutter-start);
   text-align: center;
-  color: var(--blush);
-  background:
-    radial-gradient(70% 90% at 50% 110%, rgba(212, 80, 110, 0.4), transparent 70%),
-    linear-gradient(160deg, var(--wine-deep), var(--night));
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--champagne), #ecdcb8);
 }
 
 .footer__ornament {
@@ -668,7 +656,48 @@ ol {
   font-family: var(--font-script);
   font-size: clamp(2.4rem, 9vw, 3.4rem);
   line-height: 1.2;
-  color: var(--gold-soft);
+  color: var(--gold-deep);
+}
+
+/* ───────── Engraved flowers ───────── */
+
+.florals {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.florals svg {
+  position: absolute;
+  height: auto;
+}
+
+.florals__top {
+  top: clamp(6px, 1.6vw, 20px);
+  width: clamp(80px, min(20vw, 22vh), 200px);
+}
+
+.florals__bottom {
+  bottom: clamp(6px, 1.6vw, 20px);
+  width: clamp(140px, min(38vw, 40vh), 380px);
+}
+
+.florals__start {
+  left: clamp(6px, 1.6vw, 20px);
+}
+
+.florals__end {
+  right: clamp(6px, 1.6vw, 20px);
+  transform: scaleX(-1);
+}
+
+.sprig {
+  display: block;
+  width: 92px;
+  height: auto;
+  margin: 0 auto 10px;
 }
 
 /* ───────── Arabic text ─────────

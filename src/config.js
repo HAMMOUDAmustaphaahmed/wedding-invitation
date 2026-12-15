@@ -22,7 +22,9 @@ export const invitation = {
   },
 
   hero: {
-    eyebrow: 'بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ',
+    // the Basmala as one calligraphic glyph (U+FDFD); the label is what screen readers say
+    eyebrow: '\uFDFD',
+    eyebrowLabel: 'بسم الله الرحمن الرحيم',
     message: 'يتشرّفان بدعوتكم لمشاركتهما أجمل أيّام العمر، فبحضوركم تزداد الفرحة بهجةً والمناسبة بهاءً.',
   },
 

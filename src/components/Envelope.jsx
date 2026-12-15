@@ -3,6 +3,7 @@ import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { invitation } from '../config.js'
 import { prefersReducedMotion, useTilt } from '../motion.js'
+import Florals from './Florals.jsx'
 
 // Flap outlines (rounded tip). The envelope is 300 × 200, the top flap 300 × 118.
 const FLAP = 'M0,0 L300,0 L163,109 Q150,119 137,109 Z'
@@ -27,10 +28,10 @@ const Defs = () => (
         <feColorMatrix values="0 0 0 0 0.5  0 0 0 0 0.36  0 0 0 0 0.2  0.4 0 0 0 -0.14" />
       </filter>
       <filter id="fold-shadow" x="-10%" y="-20%" width="120%" height="150%">
-        <feDropShadow dx="0" dy="2.200" stdDeviation="2.600" floodColor="#3a1420" floodOpacity="0.3" />
+        <feDropShadow dx="0" dy="2.200" stdDeviation="2.600" floodColor="#4a3306" floodOpacity="0.3" />
       </filter>
       <filter id="fold-shadow-up" x="-10%" y="-30%" width="120%" height="150%">
-        <feDropShadow dx="0" dy="-1.400" stdDeviation="2.200" floodColor="#3a1420" floodOpacity="0.2" />
+        <feDropShadow dx="0" dy="-1.400" stdDeviation="2.200" floodColor="#4a3306" floodOpacity="0.2" />
       </filter>
 
       <linearGradient id="paper-left" x1="0" y1="0" x2="1" y2="0">
@@ -51,13 +52,13 @@ const Defs = () => (
         <stop offset="1" stopColor="#f1e1c7" />
       </linearGradient>
       <linearGradient id="liner-shade" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#8a2f3d" />
-        <stop offset="1" stopColor="#5a1522" />
+        <stop offset="0" stopColor="#c9a55c" />
+        <stop offset="1" stopColor="#9a7527" />
       </linearGradient>
       <pattern id="liner-pattern" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
         <rect width="14" height="14" fill="url(#liner-shade)" />
-        <circle cx="7" cy="7" r="1.100" fill="#d9b56a" opacity="0.75" />
-        <path d="M0 0h14M0 0v14" stroke="#d9b56a" strokeWidth="0.350" opacity="0.35" />
+        <circle cx="7" cy="7" r="1.100" fill="#fff6dc" opacity="0.9" />
+        <path d="M0 0h14M0 0v14" stroke="#fff6dc" strokeWidth="0.350" opacity="0.45" />
       </pattern>
 
       {/* wax: an uneven poured edge, glossy top, pressed centre */}
@@ -69,13 +70,13 @@ const Defs = () => (
         <feGaussianBlur stdDeviation="3" />
       </filter>
       <radialGradient id="wax-body" cx="0.36" cy="0.3" r="0.8">
-        <stop offset="0" stopColor="#b9475b" />
-        <stop offset="0.45" stopColor="#8a1c30" />
-        <stop offset="1" stopColor="#4a0915" />
+        <stop offset="0" stopColor="#f3dc9c" />
+        <stop offset="0.45" stopColor="#c39a45" />
+        <stop offset="1" stopColor="#7a5814" />
       </radialGradient>
       <radialGradient id="wax-press" cx="0.4" cy="0.35" r="0.75">
-        <stop offset="0" stopColor="#9c2a3e" />
-        <stop offset="1" stopColor="#6d1023" />
+        <stop offset="0" stopColor="#d9b866" />
+        <stop offset="1" stopColor="#a47d2c" />
       </radialGradient>
     </defs>
   </svg>
@@ -90,13 +91,13 @@ const WaxSeal = () => (
     <ellipse cx="34" cy="27" rx="17" ry="8" fill="#fff" opacity="0.28" filter="url(#wax-blur)" transform="rotate(-28 34 27)" />
     {/* pressed disc: dark upper-left lip, light lower-right lip */}
     <circle cx="50" cy="50" r="30" fill="url(#wax-press)" />
-    <circle cx="50" cy="50" r="30" fill="none" stroke="#2b040c" strokeOpacity="0.55" strokeWidth="1.600" transform="translate(-0.700 -0.700)" />
-    <circle cx="50" cy="50" r="30" fill="none" stroke="#ffd9dd" strokeOpacity="0.28" strokeWidth="1.200" transform="translate(0.900 0.900)" />
-    <circle cx="50" cy="50" r="25.500" fill="none" stroke="#3d0611" strokeOpacity="0.45" strokeWidth="0.700" strokeDasharray="0.800 2.600" />
+    <circle cx="50" cy="50" r="30" fill="none" stroke="#4a3306" strokeOpacity="0.55" strokeWidth="1.600" transform="translate(-0.700 -0.700)" />
+    <circle cx="50" cy="50" r="30" fill="none" stroke="#fff6dc" strokeOpacity="0.6" strokeWidth="1.200" transform="translate(0.900 0.900)" />
+    <circle cx="50" cy="50" r="25.500" fill="none" stroke="#4a3306" strokeOpacity="0.45" strokeWidth="0.700" strokeDasharray="0.800 2.600" />
     {/* embossed heart */}
-    <path d={HEART} fill="#3d0611" opacity="0.6" transform="translate(-0.800 -0.800)" />
-    <path d={HEART} fill="#ffd9dd" opacity="0.3" transform="translate(0.900 0.900)" />
-    <path d={HEART} fill="#a3324a" />
+    <path d={HEART} fill="#4a3306" opacity="0.6" transform="translate(-0.800 -0.800)" />
+    <path d={HEART} fill="#fff6dc" opacity="0.6" transform="translate(0.900 0.900)" />
+    <path d={HEART} fill="#b78e3a" />
   </svg>
 )
 
@@ -184,6 +185,7 @@ export default function Envelope({ onReveal, onDone, onBurst }) {
   return (
     <div className="cover" ref={root}>
       <Defs />
+      <Florals />
 
       <div className="cover__intro">
         <p className="eyebrow" lang="fr" dir="ltr">
