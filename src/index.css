@@ -1,22 +1,27 @@
 :root {
-  --ivory: #fdfaf1;
-  --cream: #fff9ef;
-  --blush: #fbe9e0;
-  --burgundy: #721022;
-  --wine: #7a2a35;
-  --burgundy-deep: #3a1420;
-  --gold: #c9a55d;
-  --gold-soft: #e7c98a;
-  --gold-deep: #96691c;
-  --ink: #4a2a2e;
-  --muted: #76605a;
-  --line: #e7c9a9;
+  /* two fields — a deep wine night and a warm blush — bound by gold leaf */
+  --night: #2a0b18;
+  --wine-deep: #43102a;
+  --wine: #6b1432;
+  --rose: #b84a62;
+  --blush: #f9e6dc;
+  --blush-deep: #f1cfc2;
+  --ivory: #fdf8f0;
+  --paper: #fffdf8;
+  --gold: #c9a15a;
+  --gold-soft: #ecd09a;
+  --gold-deep: #8f6417;
+  --ink: #3b1a22;
+  --muted: #75595a;
+  --line: #e6c6a8;
 
-  --font-script: 'Great Vibes', 'Aref Ruqaa', cursive;
+  --font-script: 'Aref Ruqaa', cursive;
   --font-serif: 'Cormorant Garamond', 'Amiri', Georgia, serif;
   --font-sans: 'Jost', 'Tajawal', system-ui, sans-serif;
 
-  --gutter: clamp(20px, 5vw, 48px);
+  --gutter: clamp(16px, 5vw, 48px);
+  --gutter-start: max(var(--gutter), env(safe-area-inset-left));
+  --gutter-end: max(var(--gutter), env(safe-area-inset-right));
 }
 
 *,
@@ -26,7 +31,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -48,10 +52,7 @@ body {
 
 h1,
 h2,
-h3,
 p,
-dl,
-dd,
 ol {
   margin: 0;
   padding: 0;
@@ -62,7 +63,7 @@ ol {
 }
 
 :focus-visible {
-  outline: 2px solid var(--burgundy);
+  outline: 2px solid var(--gold);
   outline-offset: 4px;
   border-radius: 4px;
 }
@@ -95,7 +96,7 @@ ol {
   pointer-events: none;
 }
 
-/* ───────── Cover / envelope ───────── */
+/* ───────── Cover (night field) ───────── */
 
 .cover {
   position: fixed;
@@ -105,33 +106,56 @@ ol {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(28px, 6vh, 56px);
-  padding: var(--gutter);
+  gap: clamp(14px, 6vh, 64px);
+  padding: max(var(--gutter), env(safe-area-inset-top)) var(--gutter-end)
+    max(var(--gutter), env(safe-area-inset-bottom)) var(--gutter-start);
   overflow: hidden;
   background:
-    radial-gradient(60% 45% at 50% 55%, rgba(231, 201, 138, 0.28), transparent 70%),
-    radial-gradient(90% 70% at 50% 0%, var(--blush), transparent 70%),
-    var(--ivory);
+    radial-gradient(42% 30% at 50% 60%, rgba(236, 208, 154, 0.22), transparent 70%),
+    radial-gradient(75% 55% at 50% 58%, rgba(184, 74, 98, 0.32), transparent 72%),
+    radial-gradient(120% 90% at 50% 0%, var(--wine-deep), transparent 70%),
+    var(--night);
+}
+
+/* a fine gold frame, like the border of a printed card */
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: max(clamp(8px, 2.5vw, 22px), env(safe-area-inset-top)) max(clamp(8px, 2.5vw, 22px), env(safe-area-inset-right))
+    max(clamp(8px, 2.5vw, 22px), env(safe-area-inset-bottom)) max(clamp(8px, 2.5vw, 22px), env(safe-area-inset-left));
+  border: 1px solid rgba(201, 161, 90, 0.35);
+  border-radius: 6px;
+  pointer-events: none;
 }
 
 .cover__intro {
   text-align: center;
 }
 
+.cover__intro .eyebrow {
+  color: var(--blush-deep);
+}
+
 .cover__names {
-  margin-top: 10px;
+  margin-top: clamp(2px, 1.5vh, 10px);
   font-family: var(--font-script);
-  font-size: clamp(2.8rem, 11vw, 4.5rem);
+  font-size: clamp(2rem, min(11vw, 10vh), 4.5rem);
   line-height: 1.1;
-  color: var(--burgundy);
+  color: var(--gold-soft);
+  text-shadow: 0 2px 24px rgba(236, 208, 154, 0.25);
 }
 
 .cover__names span {
-  color: var(--gold-deep);
+  color: var(--rose);
 }
 
+/* The envelope is a size container: everything inside it (seal, letter text)
+   scales with the envelope itself, whatever the screen. Its width is capped by
+   the viewport height too, so it never overflows a short landscape screen. */
 .envelope {
-  width: min(84vw, 420px);
+  container-type: inline-size;
+  width: min(84vw, 480px, 66vh);
+  flex: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -154,7 +178,7 @@ ol {
   bottom: -11%;
   height: 22%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(58, 20, 32, 0.38), rgba(58, 20, 32, 0.12) 60%, transparent);
+  background: radial-gradient(closest-side, rgba(8, 1, 4, 0.75), rgba(8, 1, 4, 0.3) 60%, transparent);
   filter: blur(10px);
 }
 
@@ -181,7 +205,7 @@ ol {
   position: absolute;
   inset: 6% 6% 4%;
   z-index: 2;
-  padding: 7px;
+  padding: 1.8cqw;
   border-radius: 3px;
   background: linear-gradient(175deg, #fffdf8, #f8efdf);
   box-shadow:
@@ -193,23 +217,23 @@ ol {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 1cqw;
   height: 100%;
-  padding-top: 12%;
+  padding-top: 10%;
   border: 1px solid var(--gold);
   border-radius: 2px;
   text-align: center;
 }
 
 .envelope__letter-inner .eyebrow {
-  font-size: 0.62rem;
+  font-size: clamp(0.6rem, 3.6cqw, 1rem);
 }
 
 .envelope__letter-names {
   font-family: var(--font-script);
-  font-size: clamp(1.5rem, 6.5vw, 2.1rem);
+  font-size: clamp(1.1rem, 7.5cqw, 2.4rem);
   line-height: 1.1;
-  color: var(--burgundy);
+  color: var(--wine);
 }
 
 .envelope__front {
@@ -251,9 +275,9 @@ ol {
   top: 57%;
   left: 50%;
   z-index: 5;
-  width: 88px;
-  height: 88px;
-  margin: -44px 0 0 -44px;
+  width: 21cqw;
+  height: 21cqw;
+  margin: -10.5cqw 0 0 -10.5cqw;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -293,17 +317,21 @@ ol {
   }
 }
 
-/* ───────── Hero ───────── */
+/* ───────── Hero (blush field) ───────── */
 
 .hero {
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 78svh;
-  padding: 72px var(--gutter) 56px;
+  min-height: 82vh;
+  min-height: 82svh;
+  padding: max(clamp(48px, 9vh, 88px), env(safe-area-inset-top)) var(--gutter-end) clamp(40px, 7vh, 64px)
+    var(--gutter-start);
   text-align: center;
   overflow: hidden;
-  background: radial-gradient(80% 60% at 50% 0%, var(--blush), transparent 75%);
+  background:
+    radial-gradient(46% 34% at 50% 44%, rgba(236, 208, 154, 0.45), transparent 72%),
+    linear-gradient(180deg, var(--blush-deep) 0%, var(--blush) 38%, var(--ivory) 100%);
 }
 
 .hero__halo {
@@ -314,7 +342,7 @@ ol {
   aspect-ratio: 1;
   margin: calc(min(120vw, 720px) / -2) 0 0 calc(min(120vw, 720px) / -2);
   border-radius: 50%;
-  border: 1px dashed rgba(201, 165, 93, 0.5);
+  border: 1px dashed rgba(143, 100, 23, 0.4);
   pointer-events: none;
 }
 
@@ -331,6 +359,12 @@ ol {
   opacity: 0;
 }
 
+.hero__eyebrow {
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 4.4vw, 1.4rem);
+  color: var(--gold-deep);
+}
+
 .hero__names {
   display: flex;
   flex-direction: column;
@@ -339,7 +373,7 @@ ol {
   font-weight: 400;
   font-size: clamp(3.6rem, 16vw, 6.5rem);
   line-height: 1;
-  color: var(--burgundy);
+  color: var(--wine);
 }
 
 .hero__names span {
@@ -349,36 +383,28 @@ ol {
 
 .hero__amp {
   font-size: 0.55em;
-  color: var(--gold-deep);
+  color: var(--rose);
 }
 
 .hero__message {
-  max-width: 34ch;
+  max-width: 30ch;
   font-family: var(--font-serif);
-  font-size: clamp(1.15rem, 4.2vw, 1.4rem);
-  font-style: italic;
+  font-size: clamp(1.2rem, 4.4vw, 1.45rem);
   line-height: 1.5;
   color: var(--ink);
+  text-wrap: balance;
 }
 
 .hero__scroll {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
+  display: block;
   margin-top: 8px;
-  font-size: 0.72rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--muted);
 }
 
 .hero__scroll-line {
+  display: block;
   width: 1px;
-  height: 44px;
-  background: linear-gradient(var(--gold), transparent);
+  height: 52px;
+  background: linear-gradient(var(--gold-deep), transparent);
   transform-origin: top;
   animation: drip 2s ease-in-out infinite;
 }
@@ -399,24 +425,49 @@ ol {
 .events {
   /* cards swing in with 3D rotation; never let that widen the page */
   overflow-x: clip;
-  padding: clamp(48px, 9vw, 96px) var(--gutter) clamp(72px, 12vw, 128px);
+  padding: clamp(32px, 6vw, 64px) var(--gutter-end) clamp(72px, 12vw, 128px) var(--gutter-start);
 }
 
 .events__list {
   display: grid;
   gap: clamp(28px, 5vw, 48px);
-  max-width: 980px;
+  max-width: 460px;
   margin-inline: auto;
 }
 
-@media (min-width: 820px) {
+@media (min-width: 700px) {
   .events__list {
     grid-template-columns: 1fr 1fr;
+    max-width: 1000px;
   }
 }
 
+/* each card is one of the two fields: paper on the first day, wine on the second */
 .event {
+  --card-bg: linear-gradient(160deg, var(--paper), #fbefe4);
+  --card-frame: rgba(201, 161, 90, 0.55);
+  --card-edge: var(--line);
+  --card-ink: var(--ink);
+  --card-title: var(--wine);
+  --card-accent: var(--gold-deep);
+  --card-muted: var(--muted);
+  --card-ghost: rgba(201, 161, 90, 0.12);
+  --card-glare: rgba(236, 208, 154, 0.28);
+  --card-shadow: rgba(67, 16, 42, 0.3);
   will-change: transform;
+}
+
+.event[data-tone='deep'] {
+  --card-bg: radial-gradient(120% 70% at 50% 0%, #8a1f42, transparent 70%), linear-gradient(165deg, var(--wine), var(--night));
+  --card-frame: rgba(236, 208, 154, 0.5);
+  --card-edge: #7d2a44;
+  --card-ink: #fbeee6;
+  --card-title: var(--gold-soft);
+  --card-accent: var(--gold-soft);
+  --card-muted: #e7c4bd;
+  --card-ghost: rgba(236, 208, 154, 0.09);
+  --card-glare: rgba(236, 208, 154, 0.16);
+  --card-shadow: rgba(42, 11, 24, 0.55);
 }
 
 .event__card {
@@ -426,26 +477,30 @@ ol {
   align-items: center;
   gap: 22px;
   height: 100%;
-  padding: clamp(32px, 6vw, 48px) clamp(22px, 5vw, 40px);
+  padding: clamp(32px, 6vw, 48px) clamp(18px, 5vw, 40px) clamp(40px, 7vw, 56px);
   overflow: hidden;
   text-align: center;
-  background: linear-gradient(160deg, #fffdf8, var(--cream));
-  border: 1px solid var(--line);
+  color: var(--card-ink);
+  background: var(--card-bg);
+  border: 1px solid var(--card-edge);
   border-radius: 180px 180px 20px 20px;
-  box-shadow:
-    inset 0 0 0 6px var(--cream),
-    inset 0 0 0 7px rgba(201, 165, 93, 0.5),
-    0 24px 48px -18px rgba(58, 20, 32, 0.28);
+  box-shadow: 0 28px 52px -20px var(--card-shadow);
+}
+
+/* inner gold keyline following the arch */
+.event__card::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--card-frame);
+  border-radius: 173px 173px 14px 14px;
+  pointer-events: none;
 }
 
 .event__glare {
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    340px circle at var(--mx, 50%) var(--my, 0%),
-    rgba(231, 201, 138, 0.22),
-    transparent 65%
-  );
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 0%), var(--card-glare), transparent 65%);
   pointer-events: none;
 }
 
@@ -458,7 +513,7 @@ ol {
   font-variant-numeric: lining-nums;
   font-size: clamp(9rem, 34vw, 13rem);
   line-height: 1;
-  color: rgba(201, 165, 93, 0.1);
+  color: var(--card-ghost);
   pointer-events: none;
   user-select: none;
 }
@@ -468,16 +523,28 @@ ol {
 }
 
 .event__head {
-  padding-top: clamp(28px, 7vw, 48px);
+  padding-top: clamp(36px, 9vw, 52px);
+}
+
+.event__head .eyebrow {
+  color: var(--card-muted);
 }
 
 .event__title {
   margin-top: 8px;
   font-family: var(--font-script);
   font-weight: 400;
-  font-size: clamp(2.6rem, 10vw, 3.4rem);
+  font-size: clamp(2.2rem, 10vw, 3.4rem);
   line-height: 1.15;
-  color: var(--burgundy);
+  color: var(--card-title);
+  overflow-wrap: anywhere;
+}
+
+.event__line {
+  margin-top: 2px;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--card-muted);
 }
 
 .event__date {
@@ -487,7 +554,6 @@ ol {
   gap: 6px;
   font-family: var(--font-serif);
   font-variant-numeric: lining-nums;
-  color: var(--ink);
 }
 
 .event__weekday,
@@ -500,7 +566,7 @@ ol {
   font-size: clamp(4rem, 16vw, 5.2rem);
   font-weight: 500;
   line-height: 1;
-  color: var(--gold-deep);
+  color: var(--card-accent);
 }
 
 .event__rule {
@@ -521,15 +587,15 @@ ol {
   align-items: center;
   gap: 6px;
   font-family: var(--font-serif);
-  font-size: 1.4rem;
+  font-size: clamp(1.2rem, 5vw, 1.4rem);
   font-weight: 500;
   font-variant-numeric: lining-nums;
   line-height: 1.3;
-  color: var(--ink);
+  overflow-wrap: anywhere;
 }
 
 .event__detail svg {
-  color: var(--gold-deep);
+  color: var(--card-accent);
 }
 
 .event__detail small {
@@ -538,27 +604,39 @@ ol {
   font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 400;
-  color: var(--muted);
+  color: var(--card-muted);
 }
 
-/* ───────── Footer ───────── */
+/* ───────── Footer (night field) ───────── */
 
 .footer {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
-  padding: clamp(56px, 10vw, 96px) var(--gutter);
+  gap: 16px;
+  padding: clamp(64px, 11vw, 112px) var(--gutter-end) max(clamp(64px, 11vw, 112px), env(safe-area-inset-bottom))
+    var(--gutter-start);
   text-align: center;
-  color: var(--cream);
-  background: linear-gradient(135deg, var(--wine), var(--burgundy-deep));
+  color: var(--blush);
+  background:
+    radial-gradient(60% 80% at 50% 100%, rgba(184, 74, 98, 0.35), transparent 70%),
+    linear-gradient(180deg, var(--wine-deep), var(--night));
+}
+
+.footer__ornament {
+  width: 9px;
+  height: 9px;
+  rotate: 45deg;
+  background: var(--gold);
+  box-shadow:
+    -22px 22px 0 -3px var(--gold),
+    22px -22px 0 -3px var(--gold);
 }
 
 .footer__message {
   max-width: 26ch;
   font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 5vw, 1.7rem);
-  font-style: italic;
+  font-size: clamp(1.35rem, 5.2vw, 1.8rem);
   line-height: 1.4;
 }
 
@@ -572,15 +650,13 @@ ol {
 /* ───────── Arabic text ─────────
    The page is Arabic (rtl); French parts carry lang="fr" and keep the
    Latin styling above. Arabic letters must stay joined, so no tracking,
-   no faux italics, and taller lines for the script face. */
+   and taller lines for the script face. */
 
 :lang(ar) {
   letter-spacing: 0 !important;
-  font-style: normal !important;
 }
 
-.eyebrow:lang(ar),
-.hero__scroll:lang(ar) {
+.eyebrow:lang(ar) {
   font-size: 1rem;
 }
 
@@ -604,10 +680,6 @@ ol {
 /* ───────── Reduced motion ───────── */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   [data-in] {
     opacity: 1;
   }

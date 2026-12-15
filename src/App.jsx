@@ -10,6 +10,9 @@ import EventCard from './components/EventCard.jsx'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
+// browser chrome colour: night while the envelope is sealed, blush once open
+const THEME = { sealed: '#2a0b18', open: '#f1cfc2' }
+
 export default function App() {
   const { couple, hero, events, footer } = invitation
   const [opened, setOpened] = useState(false)
@@ -22,6 +25,12 @@ export default function App() {
     document.documentElement.classList.toggle('is-locked', !coverGone)
     if (coverGone) ScrollTrigger.refresh()
   }, [coverGone])
+
+  useEffect(() => {
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', opened ? THEME.open : THEME.sealed)
+  }, [opened])
 
   // Scroll-driven animations (created once, top to bottom).
   useGSAP(
@@ -115,7 +124,7 @@ export default function App() {
         <section className="hero">
           <span className="hero__halo" aria-hidden="true" />
           <div className="hero__inner">
-            <p className="eyebrow" data-in>
+            <p className="hero__eyebrow" data-in>
               {hero.eyebrow}
             </p>
             <h1 className="hero__names">
@@ -144,6 +153,7 @@ export default function App() {
         </section>
 
         <footer className="footer">
+          <span className="footer__ornament" aria-hidden="true" />
           <p className="footer__message">{footer.message}</p>
           <p className="footer__names">
             {couple.first} {couple.and} {couple.second}

@@ -42,6 +42,16 @@ const Particles = forwardRef(function Particles(_, ref) {
     let raf = 0
     let last = performance.now()
 
+    const glow = document.createElement('canvas')
+    glow.width = glow.height = 32
+    const g = glow.getContext('2d')
+    const grad = g.createRadialGradient(16, 16, 0, 16, 16, 16)
+    grad.addColorStop(0, 'rgba(255, 236, 190, 1)')
+    grad.addColorStop(0.25, 'rgba(226, 185, 92, 0.9)')
+    grad.addColorStop(1, 'rgba(226, 185, 92, 0)')
+    g.fillStyle = grad
+    g.fillRect(0, 0, 32, 32)
+
     const makePetal = (anywhere) => ({
       x: rand(0, w),
       y: anywhere ? rand(0, h) : rand(-60, -10),
@@ -105,15 +115,10 @@ const Particles = forwardRef(function Particles(_, ref) {
           d.x = rand(0, w)
         }
         const tw = 0.5 + 0.5 * Math.sin(t * d.speed + d.phase)
-        ctx.globalAlpha = 0.15 + tw * 0.6
-        ctx.fillStyle = '#d4a94e'
-        ctx.shadowColor = '#e7c98a'
-        ctx.shadowBlur = 8 * tw
-        ctx.beginPath()
-        ctx.arc(d.x, d.y, d.r * (0.7 + tw * 0.5), 0, Math.PI * 2)
-        ctx.fill()
+        const size = d.r * (2.4 + tw * 3.2)
+        ctx.globalAlpha = 0.2 + tw * 0.7
+        ctx.drawImage(glow, d.x - size, d.y - size, size * 2, size * 2)
       }
-      ctx.shadowBlur = 0
 
       for (let i = 0; i < petals.length; i++) {
         const p = petals[i]

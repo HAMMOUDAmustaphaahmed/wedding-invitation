@@ -22,14 +22,15 @@ export const invitation = {
   },
 
   hero: {
-    eyebrow: 'بمباركة العائلتين الكريمتين',
-    message: 'يتشرفان بدعوتكم لحضور حفل زفافهما ومشاركتهما فرحة هذين اليومين السعيدين.',
+    eyebrow: 'قلبان على وعدٍ واحد',
+    message: 'اختارا أن يكملا العمر معًا، ويسعدهما أن تكونوا أوّل الشاهدين على بداية الحكاية.',
   },
 
   events: [
     {
       label: 'Premier jour', // FR
       title: 'عقد القران',
+      line: 'حين يُكتب الوعد',
       date: '2027-08-13T17:00', // YYYY-MM-DDTHH:MM (24h)
       venue: 'Nom du lieu', // FR
       address: 'Adresse, Ville', // FR
@@ -37,6 +38,7 @@ export const invitation = {
     {
       label: 'Deuxième jour', // FR
       title: 'حفل الزفاف',
+      line: 'ليلةٌ تكتمل فيها الفرحة',
       date: '2027-08-14T20:00',
       venue: 'Nom de la salle', // FR
       address: 'Adresse, Ville', // FR
@@ -44,6 +46,6 @@ export const invitation = {
   ],
 
   footer: {
-    message: 'حضوركم يسعدنا ويشرّفنا.',
+    message: 'بحضوركم تكتمل فرحتنا',
   },
 }

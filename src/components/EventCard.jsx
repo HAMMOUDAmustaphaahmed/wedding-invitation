@@ -42,7 +42,11 @@ export default function EventCard({ event, index }) {
   const time = d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })
 
   return (
-    <li className="event" data-side={index % 2 === 0 ? 'left' : 'right'}>
+    <li
+      className="event"
+      data-side={index % 2 === 0 ? 'left' : 'right'}
+      data-tone={index % 2 === 0 ? 'light' : 'deep'}
+    >
       <article className="event__card" ref={tiltRef}>
         <span className="event__glare" aria-hidden="true" />
         <span className="event__number" aria-hidden="true">
@@ -53,7 +57,8 @@ export default function EventCard({ event, index }) {
           <p className="eyebrow" lang="fr" dir="ltr">
             {event.label}
           </p>
-          <h3 className="event__title">{event.title}</h3>
+          <h2 className="event__title">{event.title}</h2>
+          {event.line && <p className="event__line">{event.line}</p>}
         </header>
 
         <time className="event__date" dateTime={event.date} lang="fr" dir="ltr" data-row>
