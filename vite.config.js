@@ -9,7 +9,7 @@ export default defineConfig({
         // long-lived vendor chunks: content edits only re-download the small app file
         manualChunks: {
           react: ['react', 'react-dom'],
-          gsap: ['gsap', 'gsap/ScrollTrigger', '@gsap/react'],
+          gsap: ['gsap', '@gsap/react'],
         },
       },
     },

@@ -55,7 +55,7 @@ const Particles = forwardRef(function Particles(_, ref) {
     const makePetal = (anywhere) => ({
       x: rand(0, w),
       y: anywhere ? rand(0, h) : rand(-60, -10),
-      size: rand(7, 14),
+      size: rand(4, 9),
       vy: rand(18, 42),
       drift: rand(-12, 12),
       sway: rand(12, 32),
@@ -98,9 +98,12 @@ const Particles = forwardRef(function Particles(_, ref) {
       ctx.globalAlpha = p.alpha
       ctx.fillStyle = p.color
       ctx.beginPath()
+      // a gold sequin cut like the diamonds of the embroidery
       ctx.moveTo(0, -p.size)
-      ctx.bezierCurveTo(p.size * 0.9, -p.size * 0.6, p.size * 0.7, p.size * 0.7, 0, p.size)
-      ctx.bezierCurveTo(-p.size * 0.7, p.size * 0.7, -p.size * 0.9, -p.size * 0.6, 0, -p.size)
+      ctx.lineTo(p.size * 0.72, 0)
+      ctx.lineTo(0, p.size)
+      ctx.lineTo(-p.size * 0.72, 0)
+      ctx.closePath()
       ctx.fill()
       ctx.restore()
     }
