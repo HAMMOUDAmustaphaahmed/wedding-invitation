@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 //  Everything guests read lives in this file.
 //  The invitation is in Arabic. Only the two venue names
-//  (venueName) stay in Latin letters.
+//  (venueName) and the "Itinéraire" button are in Latin letters.
 // ─────────────────────────────────────────────────────────────
 
 export const invitation = {
@@ -20,9 +20,11 @@ export const invitation = {
     letter: 'دعوة زفاف',
   },
 
-  // the map under each event
+  // the map window of each event; its button is the one French word of the page
   map: {
+    open: 'Itinéraire',
     external: 'فتح في خرائط غوغل',
+    close: 'إغلاق',
     title: 'خريطة',
   },
 

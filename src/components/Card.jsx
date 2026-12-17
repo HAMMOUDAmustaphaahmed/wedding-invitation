@@ -35,8 +35,9 @@ const startsOpen = () => new URLSearchParams(window.location.search).has('open')
  * Closed, it stands as a tent and only the cover shows. Opening lays it flat and
  * lifts the cover over the fold: its back becomes the upper half of the inside.
  *  - onBurst(x, y): gold dust thrown as the cover leaves the card
+ *  - onMap(event):  a guest asked for the map of an event
  */
-export default function Card({ onBurst }) {
+export default function Card({ onBurst, onMap }) {
   const { couple, cover, hero, events, phrase } = invitation
   const names = `${couple.first} ${couple.and} ${couple.second}`
 
@@ -263,7 +264,7 @@ export default function Card({ onBurst }) {
             <Motif corner="bl" />
             <ol className="events">
               {events.map((event) => (
-                <EventPanel key={event.title} event={event} />
+                <EventPanel key={event.title} event={event} onMap={onMap} />
               ))}
             </ol>
             <Phrase text={phrase} />
