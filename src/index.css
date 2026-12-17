@@ -463,39 +463,43 @@ ol {
   color: var(--muted);
 }
 
+/* the venue on the map, pinned to the bottom so the two columns end on the same line */
 .event__map {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.event__map iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--table-light);
+}
+
+.event__map a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   min-height: 40px;
-  /* pinned to the bottom so the two columns end on the same line */
-  margin-top: auto;
-  padding: 0 14px;
-  border: 1px solid var(--gold);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.7);
+  padding-inline: 6px;
   color: var(--gold-deep);
-  font-family: var(--font-arabic);
   font-size: 0.92rem;
-  white-space: nowrap;
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease,
-    transform 0.1s ease;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.event__map a:hover {
+  color: var(--ink);
 }
 
 .event > .event__place {
   margin-bottom: 10px;
-}
-
-.event__map:hover {
-  background: var(--gold-deep);
-  color: var(--paper);
-}
-
-.event__map:active {
-  transform: translateY(1px);
 }
 
 /* under the standing card: how to open it */
@@ -590,112 +594,6 @@ ol {
   }
 }
 
-/* ───────── Map ───────── */
-
-.map {
-  width: min(100vw - 28px, 560px);
-  max-height: calc(100dvh - 28px);
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-  background: none;
-  color: var(--ink);
-  box-shadow: 0 30px 70px -20px rgb(40 26 2 / 0.6);
-}
-
-.map::backdrop {
-  background: rgb(60 42 8 / 0.5);
-  backdrop-filter: blur(3px);
-}
-
-.map[open] {
-  animation: map-in 0.25s cubic-bezier(0.2, 0, 0, 1);
-}
-
-@keyframes map-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-}
-
-.map__sheet {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: clamp(16px, 4.5vw, 24px);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background-color: var(--paper);
-  text-align: center;
-  font-family: var(--font-arabic);
-}
-
-.map__head h2 {
-  font-size: 1.45rem;
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--gold-deep);
-}
-
-.map__head p {
-  margin-top: 2px;
-  color: var(--muted);
-}
-
-.map__frame {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  max-height: 56dvh;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  background: var(--table-light);
-}
-
-.map__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
-
-.map__actions a,
-.map__actions button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid var(--gold-deep);
-  border-radius: 999px;
-  font-family: inherit;
-  font-size: 1rem;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
-}
-
-.map__actions a {
-  background: var(--gold-deep);
-  color: var(--paper);
-}
-
-.map__actions a:hover {
-  background: var(--ink);
-}
-
-.map__actions button {
-  background: none;
-  color: var(--gold-deep);
-}
-
-.map__actions button:hover {
-  background: rgb(var(--shadow) / 0.1);
-}
-
 /* ───────── Arabic text ─────────
    Arabic letters must stay joined, so no tracking. */
 
@@ -706,11 +604,6 @@ ol {
 /* ───────── Reduced motion ───────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .map[open] {
-    animation: none;
-  }
-
-  .event__map,
   .fold-back,
   .tap-hint {
     transition: none;

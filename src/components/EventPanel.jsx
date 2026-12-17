@@ -1,24 +1,7 @@
 import { invitation } from '../config.js'
 
-const PinIcon = () => (
-  <svg
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.6"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M12 21s-6.500-5.600-6.500-10.500a6.500 6.500 0 0 1 13 0C18.500 15.400 12 21 12 21z" />
-    <circle cx="12" cy="10.500" r="2.300" />
-  </svg>
-)
-
 /** One celebration, set as a column inside the card: what, when, where. */
-export default function EventPanel({ event, onMap }) {
+export default function EventPanel({ event }) {
   const { dateLocale: locale, map } = invitation
 
   const d = new Date(event.date)
@@ -50,10 +33,21 @@ export default function EventPanel({ event, onMap }) {
       </p>
 
       {event.mapEmbed && (
-        <button type="button" className="event__map" onClick={() => onMap(event)}>
-          <PinIcon />
-          {map.open}
-        </button>
+        <div className="event__map">
+          <iframe
+            src={event.mapEmbed}
+            title={`${map.title}: ${event.venueKind} ${event.venueName}، ${event.address}`}
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+          <a
+            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.mapQuery)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {map.external}
+          </a>
+        </div>
       )}
     </li>
   )

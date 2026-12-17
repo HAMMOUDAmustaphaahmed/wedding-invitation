@@ -20,11 +20,9 @@ export const invitation = {
     letter: 'دعوة زفاف',
   },
 
-  // the map window of each event
+  // the map under each event
   map: {
-    open: 'الموقع على الخريطة',
     external: 'فتح في خرائط غوغل',
-    close: 'إغلاق',
     title: 'خريطة',
   },
 
